@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Teste_Kogui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:tk="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:pages="clr-namespace:Teste_Kogui.Pages"
+    Shell.TabBarIsVisible="True"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="{StaticResource 2}"
+    Shell.TabBarTitleColor="{StaticResource 1}"
+    Shell.TabBarUnselectedColor="{StaticResource 5}">
+
+    <Shell.Behaviors>
+        <tk:StatusBarBehavior StatusBarColor="{StaticResource 2}"/>
+    </Shell.Behaviors>
+
+    <TabBar>
+        
+        <ShellContent
+            Title="Seção 1"
+            ContentTemplate="{DataTemplate pages:Section_01}" />
+
+        <ShellContent
+            Title="Seção 2"
+            ContentTemplate="{DataTemplate pages:Section_02}" />
+
+        <ShellContent
+            Title="Seção 3"
+            ContentTemplate="{DataTemplate pages:Section_03}" />
+        
+    </TabBar>
+
+</Shell>

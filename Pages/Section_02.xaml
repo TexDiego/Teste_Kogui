@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Teste_Kogui.Helpers"
+             x:Class="Teste_Kogui.Pages.Section_02"
+             Title="Seção 2"
+             BackgroundColor="{StaticResource 5}">
+
+    <VerticalStackLayout Margin="0,10,0,0">
+        
+        <CarouselView
+            ItemsSource="{Binding ColorsList}"
+            IndicatorView="indicator"
+            PeekAreaInsets="30"
+            HorizontalScrollBarVisibility="Never"
+            Loop="True">
+
+            <CarouselView.ItemsLayout>
+                <LinearItemsLayout
+                    Orientation="Horizontal"
+                    ItemSpacing="10"/>
+            </CarouselView.ItemsLayout>
+            
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Stroke="{Binding Key, Converter={converters:ComplementaryColorConverter}}"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 30"
+                        BackgroundColor="{Binding Key, Converter={converters:HexToColorConverter}}"
+                        HeightRequest="150"
+                        MinimumWidthRequest="300"
+                        HorizontalOptions="Center">
+
+                        <HorizontalStackLayout Spacing="15" Padding="15">
+                            
+                            <Label
+                                Text="{Binding Value}"
+                                TextColor="{Binding Key, Converter={converters:ComplementaryColorConverter}}"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                VerticalTextAlignment="End"
+                                HorizontalTextAlignment="Start"
+                                LineBreakMode="WordWrap"/>
+
+                            <Label
+                                Text="{Binding Key}"
+                                TextColor="{Binding Key, Converter={converters:ComplementaryColorConverter}}"
+                                FontSize="18"
+                                HorizontalTextAlignment="Start"
+                                VerticalTextAlignment="End"/>
+
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <IndicatorView 
+            x:Name="indicator"
+            HorizontalOptions="Center"
+            Margin="0,10,0,10"
+            IndicatorSize="10"
+            MaximumVisible="10"
+            SelectedIndicatorColor="{StaticResource 1}"
+            IndicatorColor="{StaticResource 2}"/>
+
+        <Label 
+            Text="{Binding Phrase}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            TextColor="Black"
+            FontSize="20"
+            FontAttributes="Bold"
+            LineBreakMode="WordWrap"/>
+        
+    </VerticalStackLayout>
+    
+</ContentPage>

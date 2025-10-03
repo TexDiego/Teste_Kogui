@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Teste_Kogui.Pages.Section_03"
+             Title="Seção 3"
+             BackgroundColor="{StaticResource 5}">
+
+    <ScrollView>
+        <VerticalStackLayout>
+
+            <Label 
+                Text="{Binding Figure}"
+                VerticalOptions="Fill" 
+                HorizontalOptions="Fill"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                LineBreakMode="WordWrap"
+                FontAttributes="Bold"
+                CharacterSpacing="0"
+                LineHeight="0.9"
+                FontSize="6"
+                Margin="0,20"
+                TextColor="Black"/>
+
+            <Label
+                Text="Objeto: Caneca"
+                HorizontalOptions="Center"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="Black"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Teste_Kogui.ViewModels"
+             x:Class="Teste_Kogui.Pages.Section_01"
+             Title="Seção 1"
+             BackgroundColor="{StaticResource 5}">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="{StaticResource 5}"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="VerticalTextAlignment" Value="Center"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <Grid RowDefinitions="auto,*"
+              ColumnDefinitions="*,*"
+              RowSpacing="0">
+
+            <Label
+                Grid.Row="0"
+                Grid.Column="0"
+                Text="Cor"
+                BackgroundColor="{StaticResource 3}"/>
+
+            <Label
+                Grid.Row="0"
+                Grid.Column="1"
+                Text="Componente"
+                BackgroundColor="{StaticResource 3}"/>
+
+            <CollectionView
+                Grid.ColumnSpan="2"
+                Grid.Row="1"
+                HorizontalOptions="Fill"
+                ItemsSource="{Binding List}">
+
+                <CollectionView.ItemTemplate>
+
+                    <DataTemplate>
+                        <Grid
+                            ColumnDefinitions="*,*">
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Grid.Row="1"
+                                Spacing="5"
+                                BackgroundColor="{StaticResource 4}">
+
+                                <Label Text="{Binding Cor}"/>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                                Spacing="5"
+                                Grid.Column="1"
+                                Grid.Row="1"
+                                BackgroundColor="{StaticResource 1}">
+
+                                <Label Text="{Binding Componente}"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </DataTemplate>
+
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </Grid>
+
+    </ScrollView>
+
+</ContentPage>
